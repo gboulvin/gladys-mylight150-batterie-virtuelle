@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Mylight150 batterie virtuelle integration, created from the Gladys JavaScript template.
+- MyLight150 virtual battery device: solar surplus credited, balance, production and delegated tariff (cloud, France).
+- Delegated energy-contract pricing template "MyLight150 delegated tariff" (`onEnergyPrice`, `onEnergyCurrent`).
+- Scene triggers `surplus_credited` and `balance_low`, scene action `refresh_data`, dashboard widget `battery_status`.
+- "Test the connection" action in the Configuration screen; texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is on its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, weather provider, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-mylight150-batterie-virtuelle/commits/main

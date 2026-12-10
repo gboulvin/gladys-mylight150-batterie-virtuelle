@@ -3,177 +3,286 @@
   "type": "device",
   "name": "Mylight150 batterie virtuelle",
   "description": {
-    "en": "Stockage virtuel MyLight150 : surplus solaire crédité, tarification déléguée + production",
-    "fr": "Intégration Mylight150 batterie virtuelle pour Gladys Assistant.",
-    "de": "Mylight150 batterie virtuelle-Integration für Gladys Assistant.",
-    "es": "Integración de Mylight150 batterie virtuelle para Gladys Assistant."
+    "en": "MyLight150 virtual battery: credited solar surplus, balance, production and tariff",
+    "fr": "Batterie virtuelle MyLight150 : surplus solaire crédité, solde, production et tarif",
+    "de": "MyLight150 virtuelle Batterie: Solarüberschuss, Guthaben, Erzeugung und Tarif",
+    "es": "Batería virtual MyLight150: excedente solar abonado, saldo, producción y tarifa"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-mylight150-batterie-virtuelle:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-mylight150-batterie-virtuelle/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with your MyLight150 account: the integration reads your virtual battery from the cloud.",
+        "fr": "Connectez-vous avec votre compte MyLight150 : l'intégration lit votre batterie virtuelle dans le cloud.",
+        "de": "Melden Sie sich mit Ihrem MyLight150-Konto an: die Integration liest Ihre virtuelle Batterie aus der Cloud.",
+        "es": "Inicie sesión con su cuenta MyLight150: la integración lee su batería virtual desde la nube."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "API address",
+        "fr": "Adresse de l'API",
+        "de": "API-Adresse",
+        "es": "Dirección de la API"
+      },
+      "description": {
+        "en": "Address of the MyLight150 cloud API. Change it only if told to.",
+        "fr": "Adresse de l'API cloud MyLight150. Ne la changez que si on vous le demande.",
+        "de": "Adresse der MyLight150-Cloud-API. Nur auf Anweisung ändern.",
+        "es": "Dirección de la API en la nube de MyLight150. Cámbiela solo si se le indica."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "https://api.mylight150.com"
+    },
+    {
+      "key": "low_balance_kwh",
+      "type": "number",
+      "label": {
+        "en": "Low balance threshold (kWh)",
+        "fr": "Seuil de solde bas (kWh)",
+        "de": "Schwelle niedriges Guthaben (kWh)",
+        "es": "Umbral de saldo bajo (kWh)"
+      },
+      "description": {
+        "en": "The “Balance low” trigger fires when the balance falls below this value.",
+        "fr": "Le déclencheur « Solde bas » se déclenche quand le solde passe sous cette valeur.",
+        "de": "Der Auslöser „Guthaben niedrig“ feuert, wenn das Guthaben unter diesen Wert fällt.",
+        "es": "El disparador «Saldo bajo» se activa cuando el saldo baja de este valor."
+      },
+      "required": false,
+      "default": 1,
+      "min": 0,
+      "max": 100000
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+      "key": "surplus_credited",
+      "label": {
+        "en": "Solar surplus credited",
+        "fr": "Surplus solaire crédité",
+        "de": "Solarüberschuss gutgeschrieben",
+        "es": "Excedente solar abonado"
       },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
+      "description": {
+        "en": "MyLight150 credited new solar surplus to your virtual battery.",
+        "fr": "MyLight150 a crédité du nouveau surplus solaire sur votre batterie virtuelle.",
+        "de": "MyLight150 hat neuen Solarüberschuss Ihrer virtuellen Batterie gutgeschrieben.",
+        "es": "MyLight150 abonó nuevo excedente solar a su batería virtual."
+      },
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "credited_kwh",
+          "type": "number",
+          "label": {
+            "en": "Credited now (kWh)",
+            "fr": "Crédité (kWh)",
+            "de": "Gutgeschrieben (kWh)",
+            "es": "Abonado (kWh)"
+          }
+        },
+        {
+          "key": "total_credited_kwh",
+          "type": "number",
+          "label": {
+            "en": "Total credited (kWh)",
+            "fr": "Total crédité (kWh)",
+            "de": "Gesamt gutgeschrieben (kWh)",
+            "es": "Total abonado (kWh)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "balance_low",
+      "label": {
+        "en": "Balance low",
+        "fr": "Solde bas",
+        "de": "Guthaben niedrig",
+        "es": "Saldo bajo"
+      },
+      "description": {
+        "en": "The virtual battery balance fell below the configured threshold.",
+        "fr": "Le solde de la batterie virtuelle est passé sous le seuil configuré.",
+        "de": "Das Guthaben der virtuellen Batterie ist unter die Schwelle gefallen.",
+        "es": "El saldo de la batería virtual bajó del umbral configurado."
+      },
+      "variables": [
+        {
+          "key": "balance_kwh",
+          "type": "number",
+          "label": {
+            "en": "Balance (kWh)",
+            "fr": "Solde (kWh)",
+            "de": "Guthaben (kWh)",
+            "es": "Saldo (kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh MyLight150 data",
+        "fr": "Actualiser les données MyLight150",
+        "de": "MyLight150-Daten aktualisieren",
+        "es": "Actualizar datos de MyLight150"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the cloud now and return the balance, surplus and production.",
+        "fr": "Lit le cloud maintenant et renvoie solde, surplus et production.",
+        "de": "Liest die Cloud jetzt und liefert Guthaben, Überschuss und Erzeugung.",
+        "es": "Lee la nube ahora y devuelve saldo, excedente y producción."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "stored_kwh",
+          "type": "number",
+          "label": {
+            "en": "Balance (kWh)",
+            "fr": "Solde (kWh)",
+            "de": "Guthaben (kWh)",
+            "es": "Saldo (kWh)"
+          }
+        },
+        {
+          "key": "credited_kwh",
+          "type": "number",
+          "label": {
+            "en": "Surplus credited (kWh)",
+            "fr": "Surplus crédité (kWh)",
+            "de": "Gutgeschrieben (kWh)",
+            "es": "Excedente abonado (kWh)"
+          }
+        },
+        {
+          "key": "production_kwh",
+          "type": "number",
+          "label": {
+            "en": "Production (kWh)",
+            "fr": "Production (kWh)",
+            "de": "Erzeugung (kWh)",
+            "es": "Producción (kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "battery_status",
+      "label": {
+        "en": "Virtual battery",
+        "fr": "Batterie virtuelle",
+        "de": "Virtuelle Batterie",
+        "es": "Batería virtual"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Balance, credited surplus, production and cloud status.",
+        "fr": "Solde, surplus crédité, production et état du cloud.",
+        "de": "Guthaben, Überschuss, Erzeugung und Cloud-Status.",
+        "es": "Saldo, excedente abonado, producción y estado de la nube."
+      },
+      "icon": "battery",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["FR"],
+  "energy_contracts": {
+    "templates": [
+      {
+        "key": "mylight150-delegated",
+        "name": {
+          "en": "MyLight150 delegated tariff",
+          "fr": "Tarif délégué MyLight150",
+          "de": "MyLight150 delegierter Tarif",
+          "es": "Tarifa delegada MyLight150"
+        },
+        "country": "FR",
+        "currency": "EUR",
+        "timezone": "Europe/Paris",
+        "pricing_mode": "delegated",
+        "version": "1",
+        "inputs": []
+      }
+    ]
+  }
 }
