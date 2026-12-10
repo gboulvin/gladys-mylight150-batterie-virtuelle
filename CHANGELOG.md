@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - MyLight150 virtual battery device: solar surplus credited, balance, production and delegated tariff (cloud, France).
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, demo scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-mylight150-batterie-virtuelle/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-mylight150-batterie-virtuelle/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-mylight150-batterie-virtuelle/releases/tag/v1.1.0
